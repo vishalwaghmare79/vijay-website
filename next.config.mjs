@@ -6,12 +6,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  async redirects() {
-    return [
-      { source: '/about', destination: '/#about', permanent: true },
-      { source: '/contact', destination: '/#contact', permanent: true },
-    ]
-  },
   async headers() {
     return [
       {

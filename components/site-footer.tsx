@@ -34,10 +34,10 @@ export function SiteFooter() {
           </div>
           <div className="footer-column">
             <h3>COMPANY</h3>
-            <Link href="/#about">About Us</Link>
+            <Link href="/about">About Us</Link>
             <Link href="/#brands">Brands</Link>
             <Link href="/#industries">Industries We Serve</Link>
-            <Link href="/#contact">Contact</Link>
+            <Link href="/contact">Contact</Link>
             <Link href="/request-quote">Request a Quote</Link>
           </div>
           <div className="footer-column">

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ClipboardList, FileCheck2, PhoneCall } from 'lucide-react'
+import { ClipboardList, FileCheck2, MessageCircle, PhoneCall } from 'lucide-react'
 import { EnquiryForm } from '@/components/enquiry-form'
 import { PageHero } from '@/components/page-hero'
 import { SiteFooter } from '@/components/site-footer'
@@ -37,11 +37,11 @@ export default function RequestQuotePage() {
               <h2 id="how-title">How it works</h2>
               <ol>{steps.map(({ icon: Icon, number, title, text }) => <li key={number}><span className="step-icon"><Icon /></span><div><span className="step-number">{number}</span><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
             </section>
-            <section className="quote-chat-card"><p>Prefer to chat? Send your requirement on WhatsApp.</p><a href={whatsappHref()} target="_blank" rel="noreferrer">Message us on WhatsApp <span aria-hidden="true">↗</span></a><p className="quote-contact-note">Need to speak with us? <Link href="/#contact">View contact details</Link></p></section>
+            <section className="quote-chat-card"><p>Prefer to chat? Send your requirement on WhatsApp.</p><a href={whatsappHref()} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp your requirement <span aria-hidden="true">↗</span></a><p className="quote-contact-note">Need to speak with us? <Link href="/contact">View contact details</Link></p></section>
           </aside>
         </section>
       </main>
-      <a className="subpage-whatsapp" href={whatsappHref()} target="_blank" rel="noreferrer" aria-label="Chat with Balaji Enterprises on WhatsApp"><span>Chat on WhatsApp</span></a>
+      <a className="subpage-whatsapp" href={whatsappHref()} target="_blank" rel="noreferrer" aria-label="Chat with Balaji Enterprises on WhatsApp"><MessageCircle size={21} /></a>
       <SiteFooter />
     </>
   )

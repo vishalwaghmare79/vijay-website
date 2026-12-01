@@ -12,14 +12,12 @@ import {
   Layers3,
   MapPin,
   MessageCircle,
-  Phone,
   Pill,
   Wrench,
 } from 'lucide-react'
-import { EnquiryForm } from '@/components/enquiry-form'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
-import { businessAddress, businessPhone as phone, formattedPhone, mapUrl, whatsappHref } from '@/components/site-data'
+import { businessPhone as phone, mapUrl, whatsappHref } from '@/components/site-data'
 
 const quoteUrl = whatsappHref('Hello Balaji Enterprises, I would like to request a quotation for an industrial product.')
 
@@ -77,7 +75,7 @@ export default function Page() {
 
       <section className="intro section-pad" id="about">
         <div className="intro-title"><Eyebrow>WHO WE ARE</Eyebrow><h2>Industrial supply,<br />built on experience.<br /><span>Since 2005.</span></h2></div>
-        <div className="intro-copy"><p>Balaji Enterprises is an industrial products and engineering supplies business led by Vijay Manjule. Since 2005, we have helped customers source dependable products and practical support for their operations.</p><div className="name-note"><History size={17} /><p><strong>Vijay Manjule · Industrial supply since 2005.</strong> A broad product portfolio, responsive service and a personal commitment to every requirement.</p></div><a className="inline-link" href="#contact">Get in touch <ArrowRight size={15} /></a></div>
+        <div className="intro-copy"><p>Balaji Enterprises is an industrial products and engineering supplies business led by Vijay Manjule. Since 2005, we have helped customers source dependable products and practical support for their operations.</p><div className="name-note"><History size={17} /><p><strong>Vijay Manjule · Industrial supply since 2005.</strong> A broad product portfolio, responsive service and a personal commitment to every requirement.</p></div>        <a className="inline-link" href="/contact">Get in touch <ArrowRight size={15} /></a></div>
       </section>
 
       <section className="products-section section-pad" id="products">
@@ -93,23 +91,11 @@ export default function Page() {
 
       <section className="industry-section section-pad" id="industries"><div className="section-heading"><div><Eyebrow>INDUSTRIES WE SERVE</Eyebrow><h2>Supporting the sectors that power<br className="desktop-break" /> Maharashtra</h2></div><a className="subtle-button" href={quoteUrl} target="_blank" rel="noreferrer">Talk to our team <ArrowRight size={15} /></a></div><div className="industry-grid">{industries.map(({ name, icon: Icon }) => <div className="industry-tile" key={name}><Icon size={19} strokeWidth={1.7} /><span>{name}</span></div>)}</div></section>
 
-      <section className="contact-layout section-pad" id="contact" aria-label="Contact Vijay Manjule and Balaji Enterprises">
-        <div className="contact-details-column">
-          <div className="section-heading"><div><Eyebrow>CONTACT US</Eyebrow><h2>Talk to Vijay<br className="desktop-break" /> and our team</h2></div></div>
-          <div className="contact-details-card">
-            <div className="contact-detail"><span className="contact-icon"><MapPin /></span><div><span className="contact-label">ADDRESS</span><p>{businessAddress}</p></div></div>
-            <div className="contact-detail"><span className="contact-icon"><Phone /></span><div><span className="contact-label">PHONE</span><a href={`tel:${phone}`}>{formattedPhone}</a></div></div>
-            <div className="contact-detail"><span className="contact-icon"><MessageCircle /></span><div><span className="contact-label">WHATSAPP</span><a href={quoteUrl} target="_blank" rel="noreferrer">Send us a message</a></div></div>
-            <div className="contact-detail"><span className="contact-icon"><Clock3 /></span><div><span className="contact-label">ENQUIRIES</span><p>Call or WhatsApp for product availability and quotations.</p></div></div>
-          </div>
-          <div className="map-card"><iframe title="Map showing Balaji Enterprises in Katraj, Pune" src={`https://maps.google.com/maps?q=${encodeURIComponent(businessAddress)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /><a href={mapUrl} target="_blank" rel="noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a></div>
+      <section className="cta-wrap section-pad">
+        <div className="cta-panel">
+          <div><h2>Have a requirement? Get a<br className="desktop-break" /> quotation.</h2><p>Share the product, quantity and technical details — or send your BOM as an attachment.</p></div>
+          <div className="cta-buttons"><a className="quote-button" href="/request-quote">Request a Quote <ArrowRight size={15} /></a><a className="outline-button" href={quoteUrl} target="_blank" rel="noreferrer"><MessageCircle size={14} /> WhatsApp us</a></div>
         </div>
-        <section className="contact-form-card" aria-labelledby="contact-form-title">
-          <div className="eyebrow"><span className="eyebrow-rule" />BUSINESS ENQUIRY</div>
-          <h2 id="contact-form-title">Have a requirement?<br />Send us a message.</h2>
-          <p className="contact-form-intro">Share the product, quantity and details — Vijay and the team will help with availability and quotations.</p>
-          <EnquiryForm variant="contact" />
-        </section>
       </section>
 
     </main>

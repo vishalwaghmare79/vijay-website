@@ -33,8 +33,8 @@ export function SiteHeader({ active }: SiteHeaderProps) {
             <Link href="/#products">Products</Link>
             <Link href="/#brands">Brands</Link>
             <Link href="/#industries">Industries</Link>
-            <Link href="/#about">About Us</Link>
-            <Link href="/#contact">Contact</Link>
+            <Link href="/about" aria-current={active === 'about' ? 'page' : undefined}>About Us</Link>
+            <Link href="/contact" aria-current={active === 'contact' ? 'page' : undefined}>Contact</Link>
             <Link className="nav-mobile-quote" href="/request-quote" aria-current={active === 'quote' ? 'page' : undefined}>Request a Quote <ArrowUpRight size={15} /></Link>
           </nav>
         </details>
@@ -42,8 +42,8 @@ export function SiteHeader({ active }: SiteHeaderProps) {
           <Link href="/#products">Products</Link>
           <Link href="/#brands">Brands</Link>
           <Link href="/#industries">Industries</Link>
-          <Link href="/#about">About Us</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/about" aria-current={active === 'about' ? 'page' : undefined}>About Us</Link>
+          <Link href="/contact" aria-current={active === 'contact' ? 'page' : undefined}>Contact</Link>
         </nav>
         <Link className="quote-button nav-quote" href="/request-quote" aria-current={active === 'quote' ? 'page' : undefined}>Request a Quote</Link>
       </header>
